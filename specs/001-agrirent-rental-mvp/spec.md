@@ -19,6 +19,14 @@ reports, exports, and business settings.
 The initial release is an owner-operated business management application. Customers are
 represented as records maintained by the owner and do not receive direct application accounts.
 
+## Clarifications
+
+### Session 2026-12-18
+
+- Q: How should owners sign in and recover their account? → A: Mobile number and password.
+- Q: How should the system handle a new customer that appears to duplicate an existing customer by name and mobile number? → A: Block saving when the customer already exists.
+- Q: How should an overpayment, incorrect payment, or customer refund be handled after it has been recorded? → A: Record a separate reversal or refund and recalculate the balance.
+
 ## Business Objectives
 
 - Reduce manual recordkeeping for rural machinery rental businesses.
@@ -189,8 +197,8 @@ the previous value, updated value, reason, user and timestamp.
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST allow a machinery owner to register, authenticate, reset a password,
-  and sign out.
+- **FR-001**: The system MUST allow a machinery owner to register, sign in with a mobile number and
+  password, reset a forgotten password, and sign out.
 - **FR-002**: The system MUST create and maintain an isolated business account for every owner.
 - **FR-003**: The system MUST store the owner's name, mobile number, business name, village,
   address, preferred language, currency, and receipt preferences.
@@ -199,8 +207,8 @@ the previous value, updated value, reason, user and timestamp.
 - **FR-005**: The system MUST allow an owner to add, edit, view, search, and deactivate customers.
 - **FR-006**: The system MUST store customer name, mobile number, village, address, and optional
   notes.
-- **FR-007**: The system MUST prevent or warn about likely duplicate customer records without
-  blocking clearly distinct customers.
+- **FR-007**: The system MUST reject creation of a customer when a customer in the same owner's
+  account already has the same name and mobile number.
 - **FR-008**: The system MUST allow an owner to register, edit, view, search, activate, and
   deactivate machinery.
 - **FR-009**: The system MUST store machinery name, category, registration or reference number,
@@ -235,7 +243,9 @@ the previous value, updated value, reason, user and timestamp.
   optional notes, and the resulting balance.
 - **FR-025**: The system MUST classify a rental as unpaid, partially paid, or paid.
 - **FR-026**: The system MUST prevent a payment from being accepted if it would create a negative
-  outstanding balance unless an explicit authorized reversal or refund process is used.
+  outstanding balance.
+- **FR-039**: The system MUST handle an incorrect payment or refund as a separate reversal or
+  refund entry that preserves the original payment and recalculates the outstanding balance.
 - **FR-027**: The system MUST generate a receipt containing business, customer, machinery,
   operation, work location, timing, duration, charge calculation, payment, outstanding, and status
   details.
